@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Gym Trainer - Smart Fitness Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>AI Gym Trainer</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#workouts">Workouts</a></li>
+                    <li><a href="#trainer">AI Trainer</a></li>
+                    <li><a href="#progress">Progress</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your Personal AI Gym Coach</h1>
+            <p>AI-powered workout videos and real-time coaching tailored to your goals</p>
+            <div class="hero-buttons">
+                <button class="cta-btn primary" onclick="startWorkout()">
+                    <i class="fas fa-play"></i> Start Training
+                </button>
+                <button class="cta-btn secondary" onclick="openTrainer()">
+                    <i class="fas fa-robot"></i> Talk to AI Coach
+                </button>
+            </div>
+        </div>
+        <div class="hero-video">
+            <video id="heroVideo" muted loop>
+                <source src="videos/workout1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- Workouts Section -->
+    <section id="workouts" class="workouts">
+        <div class="container">
+            <h2>AI-Powered Workout Library</h2>
+            <div class="workout-categories">
+                <div class="category-card" data-category="strength">
+                    <i class="fas fa-weight-hanging"></i>
+                    <h3>Strength</h3>
+                    <p>Build muscle with AI-optimized routines</p>
+                </div>
+                <div class="category-card" data-category="cardio">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Cardio</h3>
+                    <p>Burn fat with smart interval training</p>
+                </div>
+                <div class="category-card" data-category="yoga">
+                    <i class="fas fa-spa"></i>
+                    <h3>Yoga</h3>
+                    <p>Improve flexibility with guided flows</p>
+                </div>
+                <div class="category-card" data-category="hiit">
+                    <i class="fas fa-fire"></i>
+                    <h3>HIIT</h3>
+                    <p>High-intensity workouts for max results</p>
+                </div>
+            </div>
+
+            <!-- Workout Videos Grid -->
+            <div id="workoutGrid" class="workout-grid"></div>
+        </div>
+    </section>
+
+    <!-- AI Trainer Modal -->
+    <div id="aiTrainerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-robot"></i> AI Fitness Coach</h3>
+                <span class="close" onclick="closeTrainer()">&times;</span>
+            </div>
+            <div class="ai-trainer">
+                <div class="trainer-video">
+                    <video id="trainerVideo" autoplay muted loop>
+                        <source src="videos/ai-coach.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Ask me about your workout...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <section id="progress" class="progress-section">
+        <div class="container">
+            <h2>Your Progress</h2>
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <h3>Workouts Completed</h3>
+                    <div class="progress-circle" data-progress="75">
+                        <span>75%</span>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <h3>Calories Burned</h3>
+                    <div class="calories">1,247</div>
+                </div>
+                <div class="progress-card">
+                    <h3>Streak</h3>
+                    <div class="streak">7 days</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 AI Gym Trainer. Your smart fitness companion.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="ai-trainer/trainer.js"></script>
+</body>
+</html>
